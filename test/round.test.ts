@@ -230,16 +230,17 @@ describe('the bowl and board unlocks', () => {
       r.baseReels = [['MB', 'MB', 'MB'], ['MB', 'MB', 'MB'], ['MB', 'MB', 'MB'], ['F1', 'F2', 'F3'], ['F1', 'F2', 'F3']];
     });
     const start = ofType(play(cfg).result.events, 'hnsStart')[0];
-    expect(start.unlocks).toEqual([{ board: 1, coins: 9 }]);
+    expect(start.unlocks).toEqual([{ board: 1, coins: 9, jackpots: [] }]);
     expect(start.active).toBe(2);
   });
 
-  it('spins only unlocked boards and unlocks each board at its threshold', () => {
+  it('spins every board, unlocks each at its threshold and pays locked boards only once they unlock', () => {
     const cfg = realConfig();
     const state = createState(cfg, BIG);
     const src = new MersenneTwister(77);
     const seen = [0, 0, 0, 0];
-    for (let i = 0; i < 60_000; i++) {
+    let lockedBoardCoins = 0, deferredJackpots = 0;
+    for (let i = 0; i < 40_000; i++) {
       const r = playRound(cfg, state, src);
       settleRound(state, r);
       const counts = [0, 0, 0, 0];
@@ -251,8 +252,14 @@ describe('the bowl and board unlocks', () => {
           active = 1;
         }
         if (e.type === 'hnsRespin') {
-          for (const l of e.landed) expect(l.board).toBeLessThan(active);
-          for (const l of e.newLocks) counts[l.board]++;
+          expect(new Set(e.landed.map((l) => l.board)).size).toBe(cfg.hnsBoards - counts.filter((n) => n === 15).length);
+          for (const l of e.newLocks) {
+            counts[l.board]++;
+            if (l.board >= active) {
+              lockedBoardCoins++;
+              if (l.prize.kind === 'jackpot') expect(l.amount).toBe(0);
+            }
+          }
         }
         if (e.type === 'hnsStart' || e.type === 'hnsRespin') {
           for (const u of e.unlocks) {
@@ -260,6 +267,7 @@ describe('the bowl and board unlocks', () => {
             const below = counts.slice(0, u.board).reduce((a, b) => a + b, 0);
             expect(u.coins).toBe(below);
             expect(below).toBeGreaterThanOrEqual(cfg.hnsUnlockAt[u.board]);
+            for (const j of u.jackpots) { expect(j.board).toBe(u.board); expect(j.amount).toBeGreaterThan(0); deferredJackpots++; }
             active++;
             seen[u.board]++;
           }
@@ -271,12 +279,36 @@ describe('the bowl and board unlocks', () => {
           e.boards.forEach((b, k) => {
             expect(b.active).toBe(k < active);
             expect(b.coins).toBe(counts[k]);
+            if (!b.active) expect(b.credits + b.jackpots + b.grand).toBe(0);
           });
         }
       }
     }
-    expect(seen[1]).toBeGreaterThan(50);
-    expect(seen[3]).toBeGreaterThan(5);
+    expect(seen[1]).toBeGreaterThan(100);
+    expect(seen[3]).toBeGreaterThan(10);
+    expect(lockedBoardCoins).toBeGreaterThan(100);
+    expect(deferredJackpots).toBeGreaterThan(0);
+  });
+
+  it('lets coins that landed on a locked board count once it unlocks, even unlocking the next board at once', () => {
+    // Nine coins open board 2. Boards 2 and 3 have strips of nothing but coins, so the first respin
+    // fills board 2 (24+ coins on boards 1–2 opens board 3) and board 3 while it is still locked
+    // (39+ coins on boards 1–3 then opens board 4, all on the same respin).
+    const cfg = customConfig((r) => {
+      r.baseReels = [['MB', 'MB', 'MB'], ['MB', 'MB', 'MB'], ['MB', 'MB', 'MB'], ['F1', 'F2', 'F3'], ['F1', 'F2', 'F3']];
+      r.hnsReels[1] = [{ symbol: 'MB', weight: 1 }];
+      r.hnsReels[2] = [{ symbol: 'MB', weight: 1 }];
+    });
+    const result = playRound(cfg, createState(cfg, BIG), new MersenneTwister(4));
+    expect(ofType(result.events, 'hnsStart')[0].active).toBe(2);
+    const first = ofType(result.events, 'hnsRespin')[0];
+    expect(first.newLocks.filter((l) => l.board === 2)).toHaveLength(15);
+    expect(first.unlocks.map((u) => u.board)).toEqual([2, 3]);
+    expect(first.active).toBe(4);
+    expect(first.reset).toBe(true);
+    const end = ofType(result.events, 'hnsEnd')[0];
+    expect(end.boards[2]).toMatchObject({ active: true, coins: 15 });
+    expect(end.boards[2].grand).toBeGreaterThan(0);
   });
 });
 
@@ -293,16 +325,15 @@ describe('Grand jackpot', () => {
   });
 
   it('pays a Grand for every full board', () => {
-    // Bonus strip of nothing but coins: each respin fills every open position, weighted ones too.
+    // Bonus strips of nothing but coins: the first respin fills every board, so all four unlock at once.
     const cfg = customConfig((r) => {
       r.baseReels = [['MB', 'MB', 'MB'], ['MB', 'MB', 'MB'], ['F3', 'F4', 'F5'], ['F1', 'F2', 'F3'], ['F1', 'F2', 'F3']];
-      r.hnsReel = [{ symbol: 'MB', weight: 1 }];
+      r.hnsReels = r.hnsReels.map(() => [{ symbol: 'MB', weight: 1 }]);
     });
     const state = createState(cfg, BIG);
     const result = playRound(cfg, state, new MersenneTwister(1));
     const end = ofType(result.events, 'hnsEnd')[0];
-    // Board 1 fills on respin 1 (unlocking board 2), board 2 on respin 2, and so on.
-    expect(ofType(result.events, 'hnsRespin').map((e) => e.active)).toEqual([2, 3, 4, 4]);
+    expect(ofType(result.events, 'hnsRespin').map((e) => e.active)).toEqual([4]);
     expect(end.lockedCount).toBe(60);
     expect(end.boards.map((b) => b.grand)).toEqual([1_000_000, 1_000_000, 1_000_000, 1_000_000]);
     expect(end.grand).toBe(4_000_000);
@@ -342,10 +373,11 @@ describe('Hold & Spin and round invariants over many seeded rounds', () => {
           active = e.active;
           respinsLeft = e.respinsLeft;
         } else if (e.type === 'hnsEnd') {
-          expect(e.lockedCount).toBe(locked.reduce((a, s) => a + s.size, 0));
           const allFull = locked.slice(0, active).every((s) => s.size === 15);
+          const onActive = locked.slice(0, active).reduce((a, s) => a + s.size, 0);
+          expect(e.lockedCount).toBe(onActive);
           expect(respinsLeft === 0 || allFull).toBe(true);
-          e.boards.forEach((b, k) => expect(b.grand > 0).toBe(locked[k].size >= cfg.grandMbCount));
+          e.boards.forEach((b, k) => expect(b.grand > 0).toBe(k < active && locked[k].size >= cfg.grandMbCount));
           expect(e.creditTotal).toBe(e.boards.reduce((a, b) => a + b.credits, 0));
           expect(e.jackpotTotal).toBe(e.boards.reduce((a, b) => a + b.jackpots, 0));
           expect(e.total).toBe(e.creditTotal + e.jackpotTotal + e.grand);
@@ -359,16 +391,16 @@ describe('Hold & Spin and round invariants over many seeded rounds', () => {
 
 function checkRespin(cfg: GameConfig, e: HnsRespinEvent, locked: Set<number>[], active: number, before: number) {
   const open: { board: number; cell: number }[] = [];
-  for (let b = 0; b < active; b++) for (let c = 0; c < 15; c++) if (!locked[b].has(c)) open.push({ board: b, cell: c });
+  for (let b = 0; b < cfg.hnsBoards; b++) for (let c = 0; c < 15; c++) if (!locked[b].has(c)) open.push({ board: b, cell: c });
   expect(e.landed.map(({ board, cell }) => ({ board, cell }))).toEqual(open);
-  for (let b = 0; b < active; b++) {
+  for (let b = 0; b < cfg.hnsBoards; b++) {
     const openHere = open.filter((o) => o.board === b).length;
     expect(e.weightedCells.filter((w) => w.board === b)).toHaveLength(Math.min(cfg.hnsWeightedPositions, openHere));
   }
   for (const w of e.weightedCells) expect(locked[w.board].has(w.cell)).toBe(false);
   const landed = e.landed.filter((l) => l.symbol === cfg.money).map(({ board, cell }) => ({ board, cell }));
   expect(e.newLocks.map(({ board, cell }) => ({ board, cell }))).toEqual(landed);
-  expect(e.reset).toBe(e.newLocks.length > 0);
-  expect(e.respinsLeft).toBe(e.newLocks.length ? cfg.hnsRespins : before - 1);
-  for (const l of e.landed) expect(cfg.hnsReel[l.stop]).toBe(l.symbol);
+  expect(e.reset).toBe(e.newLocks.some((l) => l.board < e.active));
+  expect(e.respinsLeft).toBe(e.reset ? cfg.hnsRespins : before - 1);
+  for (const l of e.landed) expect(cfg.hnsReels[l.board][l.stop]).toBe(l.symbol);
 }

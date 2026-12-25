@@ -1,7 +1,7 @@
 # Golden Prosperity — Handoff
 
 Where the project stands, how to work on it, and what is still open.
-Last updated 2026-12-24.
+Last updated 2026-12-25.
 
 ## Links
 
@@ -28,12 +28,15 @@ presentation-free engine.
   table drawn for the round (Low / Mid / High, weights 85 / 10 / 5). 6 or more
   coins start Hold & Spin; 1–5 get a trigger draw, and when it says yes the
   **bowl** adds coins to bring the trigger up to 6.
-- **Hold & Spin on four boards**: the triggering coins lock on board 1.
-  Board 2 unlocks at 9 coins on board 1, board 3 at 18 across boards 1–2,
-  board 4 at 32 across boards 1–3 (a 9+ coin trigger opens board 2 at once).
-  Locked boards stay dark; unlocked boards spin together on one 3-respin
-  counter that resets whenever a coin lands. Every coin on every board pays;
-  each full board pays a Grand (the first the meter, any more the reset value).
+- **Hold & Spin on four boards**, stacked with board 1 at the bottom: the
+  triggering coins lock on board 1. Board 2 unlocks at 9 coins on board 1,
+  board 3 at 18 across boards 1–2, board 4 at 32 across boards 1–3 (a 9+
+  coin trigger opens board 2 at once). All four boards spin on every respin,
+  each on its own strip; locked boards are dimmed, and coins that land there
+  wait, counting (and paying) once the board unlocks, which can carry one
+  respin up several boards. One 3-respin counter resets when a coin lands on
+  an unlocked board. Each full unlocked board pays a Grand (the first the
+  meter, any more the reset value).
 - **Free games**: unchanged from Golden Fortune, and they trigger the same
   four-board Hold & Spin.
 - **Jackpots**: Mini 1,000 and Minor 2,500 (static); Major 50,000 + 0.7% and
@@ -45,8 +48,8 @@ Done and pushed to `main`:
 
 - Engine with the four-board feature, the bowl top-up and board unlocks;
   simulator reports boards unlocked, full boards and bowl coins; 79 tests.
-- PixiJS game: the four boards 2 × 2 in place of the reels, lock plates that
-  count towards each unlock, an unlock moment, the bowl spraying coins onto
+- PixiJS game: the four boards in one column in place of the reels, side
+  plates with lock counters and coins waiting on locked boards, an unlock moment, the bowl spraying coins onto
   board 1, a respins and running-win band, and collection into the bowl.
   Debug panel scenarios for 6+ coins, a bowl top-up (2–4 coins), 9 coins
   (two boards from the start) and 12–14 coins.
@@ -60,31 +63,36 @@ Math, 100,000,000 rounds (details in `docs/RULES.md` §7):
 
 | | Result |
 |---|---|
-| RTP | 90.17% ± 0.30% |
+| RTP | 89.83% ± 0.52% |
 | Base game (lines + scatter) | 35.7% |
 | Free games / Hold & Spin (base) | 1 in 121 / 1 in 120 |
 | Average Hold & Spin award | 41× bet |
-| Boards unlocked at the end (1 / 2 / 3 / 4) | 64% / 19% / 10% / 7% |
-| Major / Grand | 1 in 44,000 / 1 in 2.3 million |
-| Std dev per round | 15× bet |
+| Boards unlocked at the end (1 / 2 / 3 / 4) | 14.5% / 47.1% / 28.3% / 10.2% |
+| Board strips: coin chance per position (1 / 2 / 3 / 4) | 12% / 3% / 4% / 2% |
+| Major / Grand | 1 in 30,000 / 1 in 272,000 |
+| Std dev per round | 27× bet |
 
 ## Open items
 
 1. **Check the workbook in Excel.** The `.xlsm` was built without Excel. It
    opens in LibreOffice with its macros and buttons, but hasn't been opened in
-   Excel yet. Open it, click **Export Math Config**, and check that
+   Excel yet, and its macro now reads four Hold & Spin strips
+   (`HoldnSpin Reel 1` – `4`). Open it, click **Export Math Config**, and check that
    `math/goldenprosperity.config.json` comes out the same apart from its
    `source` line.
 2. **Tuning choices to review.**
-   - The respin coin chance is 5% per position (Golden Fortune uses 12%). At
-     12%, almost every feature that reached board 2 went on to open all four.
-   - Coins don't land on locked boards: they stay dark until they unlock.
-     When they collected coins while locked, unlocks cascaded the same way.
-   - Coin values are about 15% lower than Golden Fortune's to hold 90%.
-   - The unlock thresholds (9 / 18 / 32) are in the workbook and can be
-     changed there.
-3. **Grand odds.** Too rare to measure well by simulation (44 hits in 100M
-   rounds).
+   - Climb target 15 / 45 / 25 / 10% (it sums to 95%, so it was met in
+     proportion): 14.5 / 47.1 / 28.3 / 10.2%. The board strips set it; board
+     3's strip has more coins than board 2's to push enough features on to
+     board 4.
+   - Coins collect on locked boards from the first respin, so climbs are
+     much more frequent than before. To hold 90%, coin values are about half
+     of Golden Fortune's (92% of Low-table coins are 40 cr), and the
+     Grand is now 4.8% of the return (1 in 272,000 rounds).
+   - The unlock thresholds (9 / 18 / 32) and the four strips are in the
+     workbook and can be changed there.
+3. **Simulation margin.** The Grand is a large, rare award, so 100M rounds
+   still leave the RTP at ±0.5%.
 4. **Workflow update.** GitHub warns that the Pages workflow's actions
    target Node.js 20; bump them before GitHub drops it.
 5. **Real art.** All art is drawn in code; symbols and coins can be replaced

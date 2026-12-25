@@ -2,7 +2,7 @@
 window.GOLDEN_PROSPERITY_CONFIG = {
   "source": {
     "file": "GoldenProsperity.xlsm",
-    "sha256": "34f45837773749a31eeab7b4f497ee4e7e803cf2519af0698fd7ba4af152e1f3"
+    "sha256": "87fc7c78a71cc0f6487dee745fedf2baf26dea1322568e332a0f2e43d868c5b2"
   },
   "symbols": [
     "M1",
@@ -1055,407 +1055,1615 @@ window.GOLDEN_PROSPERITY_CONFIG = {
       "M4"
     ]
   ],
-  "hnsReel": [
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "MB",
-      "weight": 1
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "MB",
-      "weight": 1
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "M1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "MB",
-      "weight": 1
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "MB",
-      "weight": 1
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "MB",
-      "weight": 1
-    },
-    {
-      "symbol": "F3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M4",
-      "weight": 1000
-    },
-    {
-      "symbol": "M1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "M3",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F5",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "F2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F4",
-      "weight": 1000
-    },
-    {
-      "symbol": "F1",
-      "weight": 1000
-    },
-    {
-      "symbol": "M2",
-      "weight": 1000
-    },
-    {
-      "symbol": "F3",
-      "weight": 1000
-    }
+  "hnsReels": [
+    [
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      }
+    ],
+    [
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      }
+    ],
+    [
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      }
+    ],
+    [
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "MB",
+        "weight": 1
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      },
+      {
+        "symbol": "F4",
+        "weight": 1000
+      },
+      {
+        "symbol": "F5",
+        "weight": 1000
+      },
+      {
+        "symbol": "F1",
+        "weight": 1000
+      },
+      {
+        "symbol": "F2",
+        "weight": 1000
+      },
+      {
+        "symbol": "F3",
+        "weight": 1000
+      }
+    ]
   ],
   "mbTables": [
     {
@@ -1463,43 +2671,43 @@ window.GOLDEN_PROSPERITY_CONFIG = {
       "rows": [
         {
           "entry": 40,
-          "weight": 4247
+          "weight": 5070
         },
         {
           "entry": 80,
-          "weight": 613
+          "weight": 220
         },
         {
           "entry": 160,
-          "weight": 165
+          "weight": 60
         },
         {
           "entry": 240,
-          "weight": 59
+          "weight": 22
         },
         {
           "entry": 320,
-          "weight": 63
+          "weight": 23
         },
         {
           "entry": 400,
-          "weight": 204
+          "weight": 73
         },
         {
           "entry": 800,
-          "weight": 98
+          "weight": 35
         },
         {
           "entry": 1200,
-          "weight": 5
+          "weight": 2
         },
         {
           "entry": 1600,
-          "weight": 7
+          "weight": 3
         },
         {
           "entry": 4000,
-          "weight": 72
+          "weight": 25
         },
         {
           "entry": "Mini",
@@ -1520,43 +2728,43 @@ window.GOLDEN_PROSPERITY_CONFIG = {
       "rows": [
         {
           "entry": 40,
-          "weight": 3525
+          "weight": 4490
         },
         {
           "entry": 80,
-          "weight": 534
+          "weight": 278
         },
         {
           "entry": 160,
-          "weight": 151
+          "weight": 79
         },
         {
           "entry": 240,
-          "weight": 57
+          "weight": 30
         },
         {
           "entry": 320,
-          "weight": 65
+          "weight": 34
         },
         {
           "entry": 400,
-          "weight": 220
+          "weight": 115
         },
         {
           "entry": 800,
-          "weight": 138
+          "weight": 73
         },
         {
           "entry": 1200,
-          "weight": 10
+          "weight": 5
         },
         {
           "entry": 1600,
-          "weight": 19
+          "weight": 9
         },
         {
           "entry": 4000,
-          "weight": 814
+          "weight": 420
         },
         {
           "entry": "Mini",
@@ -1577,55 +2785,55 @@ window.GOLDEN_PROSPERITY_CONFIG = {
       "rows": [
         {
           "entry": 160,
-          "weight": 1534
+          "weight": 3678
         },
         {
           "entry": 240,
-          "weight": 574
+          "weight": 267
         },
         {
           "entry": 320,
-          "weight": 558
+          "weight": 259
         },
         {
           "entry": 400,
-          "weight": 545
+          "weight": 253
         },
         {
           "entry": 800,
-          "weight": 474
+          "weight": 220
         },
         {
           "entry": 1200,
-          "weight": 414
+          "weight": 193
         },
         {
           "entry": 1600,
-          "weight": 360
+          "weight": 167
         },
         {
           "entry": 2000,
-          "weight": 314
+          "weight": 146
         },
         {
           "entry": 2400,
-          "weight": 274
+          "weight": 128
         },
         {
           "entry": 3200,
-          "weight": 208
+          "weight": 97
         },
         {
           "entry": 4000,
-          "weight": 158
+          "weight": 73
         },
         {
           "entry": 6000,
-          "weight": 80
+          "weight": 37
         },
         {
           "entry": 8000,
-          "weight": 40
+          "weight": 15
         },
         {
           "entry": "Mini",

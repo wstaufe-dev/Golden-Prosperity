@@ -34,6 +34,9 @@ export class Background extends Container {
     });
   }
 
+  /** Show or hide the hanging lanterns (hidden in Hold & Spin, where the side margins are in use). */
+  setLanterns(on: boolean) { this.lanterns.visible = on; }
+
   draw(free: boolean) {
     const g = this.g.clear();
     g.rect(0, 0, DESIGN_W, DESIGN_H).fill(free ? vgrad(C.bgFreeTop, C.bgFreeBottom) : vgrad(0x3a0a2a, 0x12030a));

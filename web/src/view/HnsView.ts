@@ -1,6 +1,8 @@
 /**
- * Hold & Spin on four boards, shown 2 × 2 at half size where the reels and
- * the bowl sit in the base game.
+ * Hold & Spin on four boards, stacked in one column with board 1 at the
+ * bottom, so each keeps the base game's shape. Each board's name and lock
+ * counter sit in the left margin; respins, the running win and the bowl in
+ * the right.
  *
  * Each board is a 5 × 3 set of positions. Each open position is its own
  * one-row reel over the Hold & Spin strip: it spins and stops on the stop the
@@ -8,9 +10,11 @@
  * coins show values from the round's coin table. Locked positions show the
  * coin with the value the engine assigned.
  *
- * Boards that have not unlocked stay dark under a lock plate that counts the
- * coins on the boards below against the number needed. Nothing here decides
- * an outcome: unlocks, values and totals all come from engine events.
+ * Boards that have not unlocked spin too, dimmed: coins that land there stay
+ * (dimmed) and count once the board unlocks. Each locked board's counter
+ * shows the coins on the boards below against the number needed. Nothing
+ * here decides an outcome: unlocks, values and totals all come from engine
+ * events.
  */
 import { Container, Graphics, Sprite, Text } from 'pixi.js';
 import type { BoardUnlock, GameConfig, Lock, MbPrize, WeightedTable } from '../../../src/engine/index.ts';
@@ -23,17 +27,21 @@ import { ReelView, type ReelArt } from './ReelView.ts';
 const DIM = 0.18;
 const CELLS = REELS * ROWS;
 
-/** Board layout: 2 × 2, each board at half size, with a name plate above it. */
-export const BOARD_SCALE = 0.5;
+/** Board layout: one column, board 1 at the bottom, with margins left and right. */
+export const BOARD_SCALE = 0.6;
 const BOARD_W = GRID_W * BOARD_SCALE;
 const BOARD_H = GRID_H * BOARD_SCALE;
-const GAP_X = (DESIGN_W - 2 * BOARD_W) / 3;
-const PLATE_H = 30;
-const ROW_Y = [384, 640];
-/** Where the bowl sits during Hold & Spin (below the boards). */
-export const BONUS_POT = { x: DESIGN_W / 2, y: 960, scale: 0.78 };
-/** The respins and running-total band between the meters and the boards. */
-const BAND_Y = 300;
+const BOARD_X = (DESIGN_W - BOARD_W) / 2;
+/** Top of board 1 (the lowest); each board above sits one pitch higher. */
+const BOARD1_Y = 916;
+const PITCH = BOARD_H + 14;
+const LEFT_X = BOARD_X / 2;
+const RIGHT_X = DESIGN_W - BOARD_X / 2;
+/** Where the bowl sits during Hold & Spin (right margin, beside board 1). */
+export const BONUS_POT = { x: RIGHT_X, y: BOARD1_Y + 96, scale: 0.5 };
+/** Locked boards: reels and coins dimmed, but visible. */
+const LOCKED_REEL_ALPHA = 0.42;
+const LOCKED_COIN_ALPHA = 0.6;
 
 interface Point { x: number; y: number }
 
@@ -61,10 +69,7 @@ class Slot extends Container {
 class Board extends Container {
   readonly slots: Slot[] = [];
   readonly frame = new Graphics();
-  /** Dark cover with a lock, shown until the board unlocks. */
-  readonly cover = new Container();
-  private readonly coverText: Text;
-  private readonly lockIcon = new Graphics();
+  unlocked = true;
 
   constructor(art: SymbolArt, reelArt: ReelArt, strip: number[], anim: Anim) {
     super();
@@ -78,21 +83,54 @@ class Board extends Container {
     }
     this.frame.roundRect(-8, -8, GRID_W + 16, GRID_H + 16, 18).stroke({ width: 8, color: C.gold });
     this.addChild(this.frame);
-
-    const shade = new Graphics().roundRect(-4, -4, GRID_W + 8, GRID_H + 8, 14).fill({ color: 0x080102, alpha: 0.82 });
-    drawLock(this.lockIcon);
-    this.lockIcon.position.set(GRID_W / 2, GRID_H / 2 - 40);
-    this.coverText = new Text({ text: '', style: { fontFamily: FONT_TITLE, fontSize: 44, fontWeight: '900', fill: C.cream, stroke: { color: C.ink, width: 6 }, align: 'center', padding: 8 } });
-    this.coverText.anchor.set(0.5);
-    this.coverText.position.set(GRID_W / 2, GRID_H / 2 + 70);
-    this.cover.addChild(shade, this.lockIcon, this.coverText);
-    this.addChild(this.cover);
   }
 
-  setCover(text: string) { this.coverText.text = text; }
+  /** Brightness of a locked (0) or unlocked (1) board, or anything between. */
+  setLit(t: number) {
+    this.frame.alpha = 0.3 + 0.7 * t;
+    for (const s of this.slots) {
+      s.reel.alpha = LOCKED_REEL_ALPHA + (1 - LOCKED_REEL_ALPHA) * t;
+      s.coin.alpha = LOCKED_COIN_ALPHA + (1 - LOCKED_COIN_ALPHA) * t;
+    }
+  }
+}
+
+/** A board's name and status in the left margin, with a lock while it is locked. */
+class SidePlate extends Container {
+  readonly lockIcon = new Graphics();
+  private readonly title: Text;
+  private readonly status: Text;
+  private readonly sub: Text;
+
+  constructor(board: number) {
+    super();
+    this.title = new Text({ text: `BOARD ${board + 1}`, style: { fontFamily: FONT_UI, fontSize: 17, fontWeight: '800', fill: C.goldLight, letterSpacing: 1.5, stroke: { color: C.ink, width: 4 } } });
+    this.title.anchor.set(0.5, 0);
+    this.title.position.set(0, -BOARD_H / 2 + 6);
+    drawLock(this.lockIcon);
+    this.lockIcon.scale.set(0.42);
+    this.lockIcon.position.set(0, -10);
+    this.status = new Text({ text: '', style: { fontFamily: FONT_TITLE, fontSize: 30, fontWeight: '900', fill: C.cream, stroke: { color: C.ink, width: 5 }, padding: 6 } });
+    this.status.anchor.set(0.5);
+    this.status.position.set(0, 44);
+    this.sub = new Text({ text: '', style: { fontFamily: FONT_UI, fontSize: 13, fontWeight: '700', fill: C.gold, align: 'center', letterSpacing: 1 } });
+    this.sub.anchor.set(0.5, 0);
+    this.sub.position.set(0, 64);
+    this.addChild(this.title, this.lockIcon, this.status, this.sub);
+  }
+
+  set(locked: boolean, status: string, sub: string) {
+    this.lockIcon.visible = locked;
+    this.status.text = status;
+    this.status.position.y = locked ? 44 : 0;
+    this.sub.text = sub;
+    this.sub.position.y = locked ? 64 : 20;
+    this.title.alpha = locked ? 0.75 : 1;
+  }
 
   async shakeLock(anim: Anim, ms: number) {
     await anim.tween(ms, (t) => { this.lockIcon.rotation = Math.sin(t * Math.PI * 6) * 0.25 * (1 - t); }, linear);
+    this.lockIcon.rotation = 0;
   }
 }
 
@@ -105,12 +143,12 @@ function drawLock(g: Graphics) {
 
 export class HnsView extends Container {
   private readonly boards: Board[] = [];
-  private readonly plates: Text[] = [];
+  private readonly plates: SidePlate[] = [];
   private readonly band = new Container();
   private readonly respinPips: Graphics[] = [];
   private readonly totalText: Text;
   private prizeTable: WeightedTable<MbPrize>;
-  /** Coins locked on each board this Hold & Spin, and how many boards are unlocked. */
+  /** Coins on each board this Hold & Spin (locked boards too), and how many boards are unlocked. */
   private counts: number[] = [];
   private active = 1;
   /** Show which positions used the weighted strip (debug). */
@@ -126,41 +164,46 @@ export class HnsView extends Container {
       randomLabel: () => cosmeticLabel(cfg, this.prizeTable),
     };
     for (let b = 0; b < cfg.hnsBoards; b++) {
-      const board = new Board(art, reelArt, cfg.hnsReel, anim);
+      const board = new Board(art, reelArt, cfg.hnsReels[b], anim);
       board.scale.set(BOARD_SCALE);
       const p = this.boardOrigin(b);
       board.position.set(p.x, p.y);
       this.boards.push(board);
-      const plate = new Text({ text: '', style: { fontFamily: FONT_UI, fontSize: 17, fontWeight: '800', fill: C.goldLight, letterSpacing: 1.5, stroke: { color: C.ink, width: 4 } } });
-      plate.anchor.set(0.5, 1);
-      plate.position.set(p.x + BOARD_W / 2, p.y - 10);
+      const plate = new SidePlate(b);
+      plate.position.set(LEFT_X, p.y + BOARD_H / 2);
       this.plates.push(plate);
       this.addChild(board, plate);
     }
 
-    // Respins (pips) on the left, running Hold & Spin total on the right.
-    const bandBg = new Graphics().roundRect(16, BAND_Y - 34, DESIGN_W - 32, 68, 16).fill({ color: 0x000000, alpha: 0.45 })
-      .roundRect(16, BAND_Y - 34, DESIGN_W - 32, 68, 16).stroke({ width: 2, color: C.goldDark });
-    const respinLabel = new Text({ text: 'RESPINS', style: { fontFamily: FONT_UI, fontSize: 16, fontWeight: '800', fill: C.gold, letterSpacing: 2 } });
-    respinLabel.anchor.set(0, 0.5);
-    respinLabel.position.set(40, BAND_Y);
-    this.band.addChild(bandBg, respinLabel);
+    // Right margin, beside the top boards: respins (pips) and the running Hold & Spin total.
+    const top = this.boardOrigin(cfg.hnsBoards - 1).y;
+    const panel = (y: number, h: number) => new Graphics().roundRect(RIGHT_X - 66, y, 132, h, 14).fill({ color: 0x000000, alpha: 0.45 })
+      .roundRect(RIGHT_X - 66, y, 132, h, 14).stroke({ width: 2, color: C.goldDark });
+    const label = (text: string, y: number) => {
+      const t = new Text({ text, style: { fontFamily: FONT_UI, fontSize: 15, fontWeight: '800', fill: C.gold, letterSpacing: 2 } });
+      t.anchor.set(0.5, 0);
+      t.position.set(RIGHT_X, y);
+      return t;
+    };
+    this.band.addChild(panel(top, BOARD_H), label('RESPINS', top + 14));
     for (let i = 0; i < cfg.hnsRespins; i++) {
       const g = new Graphics();
-      g.position.set(150 + i * 40, BAND_Y);
+      g.position.set(RIGHT_X, top + 66 + i * 42);
       this.respinPips.push(g);
       this.band.addChild(g);
     }
-    this.totalText = new Text({ text: '', style: { fontFamily: FONT_TITLE, fontSize: 30, fontWeight: '900', fill: C.cream, stroke: { color: C.ink, width: 5 }, padding: 6 } });
-    this.totalText.anchor.set(1, 0.5);
-    this.totalText.position.set(DESIGN_W - 40, BAND_Y);
+    const winY = top + PITCH;
+    this.band.addChild(panel(winY, BOARD_H), label('WIN', winY + 14));
+    this.totalText = new Text({ text: '', style: { fontFamily: FONT_TITLE, fontSize: 24, fontWeight: '900', fill: C.cream, stroke: { color: C.ink, width: 5 }, padding: 6, align: 'center', wordWrap: true, wordWrapWidth: 124, breakWords: true } });
+    this.totalText.anchor.set(0.5);
+    this.totalText.position.set(RIGHT_X, winY + BOARD_H / 2 + 8);
     this.band.addChild(this.totalText);
     this.addChild(this.band);
     this.visible = false;
   }
 
   private boardOrigin(b: number): Point {
-    return { x: GAP_X + (b % 2) * (BOARD_W + GAP_X), y: ROW_Y[Math.floor(b / 2)] };
+    return { x: BOARD_X, y: BOARD1_Y - b * PITCH };
   }
 
   /** Centre of a position, in this view's (design) coordinates. */
@@ -177,13 +220,11 @@ export class HnsView extends Container {
     this.prizeTable = this.cfg.mbTables[mbTable].prizes;
     this.counts = new Array(this.cfg.hnsBoards).fill(0);
     this.active = 1;
-    // Open positions start on a non-coin stop: a coin there would look like one that has landed.
-    const blanks = this.cfg.hnsReel.flatMap((sym, i) => (sym === this.cfg.money ? [] : [i]));
     this.boards.forEach((board, b) => {
-      board.alpha = 1;
-      board.cover.visible = b > 0;
-      board.cover.alpha = 1;
-      board.frame.alpha = b > 0 ? 0.35 : 1;
+      // Open positions start on a non-coin stop: a coin there would look like one that has landed.
+      const strip = this.cfg.hnsReels[b];
+      const blanks = strip.flatMap((sym, i) => (sym === this.cfg.money ? [] : [i]));
+      board.unlocked = b === 0;
       for (const s of board.slots) {
         s.locked = false;
         s.coin.visible = false;
@@ -191,10 +232,10 @@ export class HnsView extends Container {
         s.marker.clear();
         s.alpha = 1;
         s.reel.visible = true;
-        s.reel.alpha = 1;
         // Display-only starting position; each respin lands where the engine says.
-        s.reel.setStrip(this.cfg.hnsReel, blanks[Math.floor(Math.random() * blanks.length)]);
+        s.reel.setStrip(strip, blanks[Math.floor(Math.random() * blanks.length)]);
       }
+      board.setLit(b === 0 ? 1 : 0);
     });
     this.setTotal(0);
     this.refreshLabels();
@@ -208,23 +249,21 @@ export class HnsView extends Container {
   }
 
   setTotal(credits: number, text?: string) {
-    this.totalText.text = text ?? (credits > 0 ? `WIN ${money(credits)}` : '');
+    this.totalText.text = text ?? (credits > 0 ? money(credits) : '');
   }
 
   private refreshLabels() {
     let below = 0;
     this.boards.forEach((board, b) => {
-      if (b < this.active) {
-        this.plates[b].text = `BOARD ${b + 1} · ${this.counts[b]} COIN${this.counts[b] === 1 ? '' : 'S'}`;
-        this.plates[b].alpha = 1;
+      const n = this.counts[b];
+      if (board.unlocked) {
+        this.plates[b].set(false, `${n}`, n === 1 ? 'COIN' : 'COINS');
       } else {
         const need = this.cfg.hnsUnlockAt[b];
-        const span = b === 1 ? 'BOARD 1' : `BOARDS 1–${b}`;
-        this.plates[b].text = `BOARD ${b + 1} · LOCKED`;
-        this.plates[b].alpha = 0.75;
-        board.setCover(b === this.active ? `${Math.min(below, need)} / ${need}\nON ${span}` : `${need} COINS\nON ${span}`);
+        const span = b === 1 ? 'ON BOARD 1' : `ON BOARDS 1–${b}`;
+        this.plates[b].set(true, `${Math.min(below, need)} / ${need}`, n > 0 ? `${span}\n${n} WAITING HERE` : span);
       }
-      below += this.counts[b];
+      below += n;
     });
   }
 
@@ -240,8 +279,10 @@ export class HnsView extends Container {
   async lock(locks: Lock[], stagger = 120) {
     await Promise.all(locks.map(async (l, i) => {
       await this.anim.wait(i * stagger);
-      const s = this.boards[l.board].slots[l.cell];
+      const board = this.boards[l.board];
+      const s = board.slots[l.cell];
       this.dress(s, l);
+      s.coin.alpha = board.unlocked ? 1 : LOCKED_COIN_ALPHA;
       this.counts[l.board]++;
       this.refreshLabels();
       await this.anim.tween(380, (t) => s.coin.scale.set(0.3 + 0.7 * t), easeOutBack);
@@ -257,26 +298,25 @@ export class HnsView extends Container {
     }));
   }
 
-  /** A board unlocks: the lock shakes and the cover lifts. */
+  /** A board unlocks: the lock shakes, the board lights up and any coins waiting on it brighten. */
   async unlock(u: BoardUnlock, turbo: boolean) {
     const board = this.boards[u.board];
+    const plate = this.plates[u.board];
+    await plate.shakeLock(this.anim, turbo ? 250 : 700);
+    board.unlocked = true;
     this.active = u.board + 1;
     this.refreshLabels();
-    await board.shakeLock(this.anim, turbo ? 250 : 700);
-    await this.anim.tween(turbo ? 200 : 500, (t) => {
-      board.cover.alpha = 1 - t;
-      board.frame.alpha = 0.35 + 0.65 * t;
-      board.cover.scale.set(1 + 0.08 * t);
+    await this.anim.tween(turbo ? 200 : 550, (t) => {
+      board.setLit(t);
+      board.frame.scale.set(1 + 0.03 * Math.sin(t * Math.PI));
     }, easeOutCubic);
-    board.cover.visible = false;
-    board.cover.scale.set(1);
-    // Wake the next locked board's counter.
-    this.refreshLabels();
+    board.frame.scale.set(1);
   }
 
   /**
-   * Spins every open position on the unlocked boards and stops each on the
-   * engine's stop. Positions that land a coin show its engine value; it then locks.
+   * Spins every open position on every board, locked or not, and stops each
+   * on the engine's stop. Positions that land a coin show its engine value; it
+   * then locks (dimmed on a locked board).
    */
   async respin(
     landed: { board: number; cell: number; stop: number }[], newLocks: Lock[],
@@ -300,15 +340,18 @@ export class HnsView extends Container {
   }
 
   /**
-   * Count each unlocked board's coins in reading order, calling onAdd with
-   * each amount and the point it sits at. Locked boards fade out first.
+   * Count each unlocked board's coins, board 1 first, in reading order,
+   * calling onAdd with each amount and the point it sits at. Locked boards
+   * (and the coins left on them, which pay nothing) fade out first.
    */
   async collect(locks: Lock[], onAdd: (amount: number, at: Point) => void, turbo: boolean) {
     this.boards.forEach((board, b) => {
-      if (b >= this.active) board.alpha = 0.35;
-      for (const s of board.slots) if (!s.locked) s.reel.alpha = 0.4;
+      for (const s of board.slots) {
+        if (b >= this.active) { s.reel.alpha = 0.15; s.coin.alpha = 0.3; board.frame.alpha = 0.15; }
+        else if (!s.locked) s.reel.alpha = 0.4;
+      }
     });
-    const order = locks.slice().sort((a, b) => a.board - b.board || (a.cell % ROWS) - (b.cell % ROWS) || a.cell - b.cell);
+    const order = locks.filter((l) => l.board < this.active).sort((a, b) => a.board - b.board || (a.cell % ROWS) - (b.cell % ROWS) || a.cell - b.cell);
     for (const l of order) {
       const s = this.boards[l.board].slots[l.cell];
       await this.anim.tween(turbo ? 60 : 170, (t) => s.coin.scale.set(1 + 0.25 * Math.sin(t * Math.PI)), linear);

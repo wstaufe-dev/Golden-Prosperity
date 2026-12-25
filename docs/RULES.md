@@ -73,8 +73,10 @@ amounts are in credits (cr).
 ## 5. Hold & Spin
 
 Hold & Spin plays on **four boards**, each a 5 × 3 set of positions like the
-reels. Board 1 is unlocked from the start; boards 2–4 are locked and unlock
-as coins collect on the boards below them (`HoldnSpin Board Unlock`):
+reels, stacked in one column with board 1 at the bottom. Board 1 is unlocked
+from the start; boards 2–4 are locked and unlock as coins collect on the
+boards below them (`HoldnSpin Board Unlock`). Every board spins on every
+respin, locked or not, each on its own strip (`HoldnSpin Reel 1` – `4`).
 
 | Board | Unlocks when the boards below hold | Coins needed |
 |---|---|---|
@@ -93,44 +95,52 @@ as coins collect on the boards below them (`HoldnSpin Board Unlock`):
 3. **Unlocks at the start:** a trigger of 9 or more coins unlocks board 2 at
    once (and so on up the table).
 4. **Respins:** one counter for all boards, starting at 3.
-5. **Each respin:** only unlocked boards spin. On each unlocked board:
+5. **Each respin:** every board spins, locked or not. On each board:
    - `HnS Weighted Positions` (1) of its open positions, picked uniformly at
-     random, use a *weighted* stop on the `HoldnSpin Reel`, using
-     `HoldnSpin Reel Weights`.
+     random, use a *weighted* stop on that board's strip (its `Weight`
+     column).
    - Every other open position uses an *unweighted*, uniform stop on the
      same strip.
    - Each position shows only the symbol at its chosen stop. An MB locks and
      gets a draw from the round's MB table; any other symbol counts as a blank.
+   - An MB that lands on a **locked** board stays there. It pays nothing and
+     does not reset the respins unless the board unlocks; a Mini, Minor or
+     Major on it is paid only when the board unlocks, at the meter value then.
 
-   Then every board whose threshold is now met unlocks, in order. A board
-   unlocks empty and spins from the next respin on. If at least one new MB
-   locked anywhere, the counter resets to 3; otherwise it goes down by 1.
+   Then every board whose threshold is now met unlocks, in order. Coins that
+   landed on a board while it was locked count from then on, including
+   towards the next board's threshold, so one respin can unlock several
+   boards. If a new MB locked on a board that is unlocked after this respin
+   (one that unlocked on it included), the counter resets to 3; otherwise it
+   goes down by 1.
 6. **End:** the feature ends when the counter reaches 0 or every unlocked
-   board is full. (The thresholds never exceed what the boards below can hold,
-   so full boards always unlock the next one; the feature can only end full
-   with all four boards full.)
-7. **Award:** the sum of every locked MB's credit value on all boards, plus
-   the value of every Mini, Minor and Major won. The same jackpot can be won
-   more than once. Each full board (15 coins) also pays a Grand: the first
-   pays the current Grand meter, which then resets, so a second full board in
-   the same feature pays the reset value.
+   board is full. Coins left on boards that never unlocked pay nothing.
+7. **Award:** the sum of the credit values of every MB on the unlocked
+   boards, plus the value of every Mini, Minor and Major won. The same
+   jackpot can be won more than once. Each full unlocked board (15 coins)
+   also pays a Grand: the first pays the current Grand meter, which then
+   resets, so a second full board in the same feature pays the reset value.
 
-A locked board shows how many coins the boards below hold against the number
-it needs. Coins never land on a locked board.
+Each locked board shows how many coins the boards below it hold against the
+number it needs, and how many coins are already waiting on it.
 
-Probability that one position lands an MB on a respin (strip: 100 stops, 5
-of them MB):
+Probability that one position lands an MB on a respin (each strip has 100
+stops; MB weight 1, every other stop weight 1 000):
 
-| Position type | Probability |
-|---|---|
-| Unweighted | 5 / 100 = 5% |
-| Weighted | 5 / 95 005 ≈ 0.005% |
+| Board | MBs on its strip | Unweighted position | Weighted position |
+|---|---|---|---|
+| 1 | 12 | 12% | 0.014% |
+| 2 | 3 | 3% | 0.003% |
+| 3 | 4 | 4% | 0.004% |
+| 4 | 2 | 2% | 0.002% |
 
-The weighted position is a deliberate pacing control: on each respin, one
-open position on each board almost never fills, which keeps full boards (and
-the Grand) rare. The 5% chance is lower than a one-board game would use
-because up to four boards spin at once: with 12% per position nearly every
-feature that reached board 2 went on to unlock all four.
+The strips set how far features climb. Coins collect on locked boards from
+the first respin, so a board often unlocks with coins already on it and
+carries the climb straight on to the next board. Board 1 needs a high rate
+to reach 9 coins often; boards 2–4 use low rates, otherwise almost every
+feature would climb to board 4. The weighted position keeps one open
+position on each board almost never filling, which keeps full boards (and
+the Grand) rarer.
 
 ### MB tables
 
@@ -140,28 +150,28 @@ largest ones stay rare.
 
 | Credits | Low | Mid | High |
 |---|---|---|---|
-| 40 | 4 247 | 3 525 | – |
-| 80 | 613 | 534 | – |
-| 160 | 165 | 151 | 1 534 |
-| 240 | 59 | 57 | 574 |
-| 320 | 63 | 65 | 558 |
-| 400 | 204 | 220 | 545 |
-| 800 | 98 | 138 | 474 |
-| 1 200 | 5 | 10 | 414 |
-| 1 600 | 7 | 19 | 360 |
-| 2 000 | – | – | 314 |
-| 2 400 | – | – | 274 |
-| 3 200 | – | – | 208 |
-| 4 000 | 72 | 814 | 158 |
-| 6 000 | – | – | 80 |
-| 8 000 | – | – | 40 |
+| 40 | 5 070 | 4 490 | – |
+| 80 | 220 | 278 | – |
+| 160 | 60 | 79 | 3 678 |
+| 240 | 22 | 30 | 267 |
+| 320 | 23 | 34 | 259 |
+| 400 | 73 | 115 | 253 |
+| 800 | 35 | 73 | 220 |
+| 1 200 | 2 | 5 | 193 |
+| 1 600 | 3 | 9 | 167 |
+| 2 000 | – | – | 146 |
+| 2 400 | – | – | 128 |
+| 3 200 | – | – | 97 |
+| 4 000 | 25 | 420 | 73 |
+| 6 000 | – | – | 37 |
+| 8 000 | – | – | 15 |
 | Mini / Minor / Major | 26 / 8 / 1 | 26 / 8 / 1 | 26 / 8 / 1 |
-| **Average credit value** | **135 cr** | **676 cr (5.0×)** | **1015 cr (7.5×)** |
+| **Average credit value** | **74 cr** | **368 cr (5.0×)** | **552 cr (7.5×)** |
 | **Draw weight** | **85** | **10** | **5** |
 
 Every table's credit weights total 5 533, and each has Mini 26, Minor 8 and
 Major 1. The jackpot odds per MB are therefore the same in all three: the
-Major is 1 in 5 568 per MB, about 1 in 44 000 rounds overall.
+Major is 1 in 5 568 per MB, about 1 in 30 000 rounds overall.
 
 ## 6. Jackpots
 
@@ -189,35 +199,37 @@ Measured over 100 million simulated rounds (seed 20261225), at a bet of
 
 | | Target | Result |
 |---|---|---|
-| Total RTP | 90% | 90.17% ± 0.30% simulated |
+| Total RTP | 90% | 89.83% ± 0.52% simulated |
 | Base game (lines + scatter pays) | ≈ 35% | 35.7% (exact) |
 | Free games trigger | ≈ 1 in 120 | 1 in 121 (exact) |
 | Hold & Spin trigger (base game) | ≈ 1 in 120 | 1 in 120 (exact) |
 | Free-game bonuses that reach Hold & Spin | ≈ 1 in 6 | 1 in 6.5 |
-| MB chance per unweighted Hold & Spin position | — | 5% |
-| Major jackpot | ≈ 1 in 50 000 rounds | 1 in 44 000 |
-| Grand jackpot | ≈ 1 in 2 000 000 rounds | 1 in 2 300 000 (44 hits) |
+| Boards unlocked when Hold & Spin ends (1 / 2 / 3 / 4) | 15 / 45 / 25 / 10 (in proportion) | 14.5% / 47.1% / 28.3% / 10.2% |
+| Major jackpot | ≈ 1 in 50 000 rounds | 1 in 30 000 |
+| Grand jackpot | — | 1 in 272 000 (367 hits) |
 
 ### Where the return comes from
 
 | Source | Return |
 |---|---|
 | Base game lines + scatter | 35.7% |
-| Free games lines + scatter | 14.6% |
-| Hold & Spin credits (base / in FG) | 30.7% / 5.1% |
-| Mini / Minor / Major / Grand | 0.7% / 0.6% / 2.1% / 0.7% |
+| Free games lines + scatter | 14.5% |
+| Hold & Spin credits (base / in FG) | 25.8% / 4.2% |
+| Mini / Minor / Major / Grand | 1.1% / 0.9% / 2.8% / 4.8% |
 
 ### Hold & Spin
 
 | Boards unlocked when it ends | Share of features |
 |---|---|
-| 1 | 64.3% |
-| 2 | 18.6% |
-| 3 | 9.7% |
-| 4 | 7.4% |
+| 1 | 14.5% |
+| 2 | 47.1% |
+| 3 | 28.3% |
+| 4 | 10.2% |
 
-- Average Hold & Spin award: 41× bet (Low table 26×, Mid 112×, High 165×).
+- Average Hold & Spin award: 41× bet (Low table 28×, Mid 100×, High 144×).
 - A 1–5 coin trigger gets 2.7 coins from the bowl on average.
-- Average bonus: Hold & Spin from the base game 41×, free games 24× bet.
-- Standard deviation per round is about 15× bet.
-- The Grand hit 44 times in 100M rounds, so its share is only approximate.
+- A full board (and so a Grand) ends 1 feature in 2 600.
+- Standard deviation per round is about 27× bet; the largest round won
+  16 914× bet.
+- The Grand is 4.8% of the return and hit 367 times in 100M rounds, so the
+  total RTP carries a ±0.5% simulation margin.

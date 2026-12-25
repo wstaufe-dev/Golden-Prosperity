@@ -19,7 +19,8 @@ export interface RawConfig {
   lines: number[][];
   baseReels: string[][];
   fgReels: string[][];
-  hnsReel: { symbol: string; weight: number }[];
+  /** Hold & Spin strip for each board (board 1 first): stops with their weights for the weighted positions. */
+  hnsReels: { symbol: string; weight: number }[][];
   /** Coin prize tables (Low, Mid, High…), each a list of credit values or jackpot names with weights. */
   mbTables: { name: string; rows: { entry: string | number; weight: number }[] }[];
   /** Which MB table a base game spin uses. */
@@ -67,8 +68,10 @@ export interface GameConfig {
   lines: number[][];
   baseReels: number[][];
   fgReels: number[][];
-  hnsReel: number[];
-  hnsReelWeights: WeightedTable<number>; // items are stop indices
+  /** Hold & Spin strip for each board (0-based), locked or not. */
+  hnsReels: number[][];
+  /** Weighted stop draw for each board's strip; items are stop indices. */
+  hnsReelWeights: WeightedTable<number>[];
   mbTables: MbTable[];
   /** Drawn at the start of each base game spin; items are indices into mbTables. */
   mbTableDraw: WeightedTable<number>;
@@ -178,12 +181,17 @@ export function loadConfig(raw: RawConfig): GameConfig {
   const fgReels = raw.fgReels.map((s, i) => strip(`FG Reel${i + 1}`, s));
 
   // Hold & Spin reel
-  const hnsReel = raw.hnsReel.map(({ symbol }, i) => {
-    if (!(symbol in symbolId)) fail(`HoldnSpin Reel stop ${i + 1}: unknown symbol ${symbol}`);
-    return symbolId[symbol] ?? -1;
+  const hnsReels = raw.hnsReels.map((strip, b) => {
+    const label = `HoldnSpin Reel ${b + 1}`;
+    if (strip.length === 0) fail(`${label}: strip is empty`);
+    strip.forEach(({ weight }, i) => { if (!isPosInt(weight)) fail(`${label} stop ${i + 1}: weight must be a positive integer (got ${weight})`); });
+    if (!strip.some((x) => x.symbol === MONEY)) fail(`${label}: contains no ${MONEY}`);
+    if (strip.reduce((a, x) => a + x.weight, 0) >= MAX_WEIGHT_TOTAL) fail(`${label}: weight total must be below 2^31`);
+    return strip.map(({ symbol }, i) => {
+      if (!(symbol in symbolId)) fail(`${label} stop ${i + 1}: unknown symbol ${symbol}`);
+      return symbolId[symbol] ?? -1;
+    });
   });
-  raw.hnsReel.forEach(({ weight }, i) => { if (!isPosInt(weight)) fail(`HoldnSpin Reel stop ${i + 1}: weight must be a positive integer (got ${weight})`); });
-  if (!raw.hnsReel.some((s) => s.symbol === MONEY)) fail(`HoldnSpin Reel: contains no ${MONEY}`);
 
   // Jackpots
   const bet = settings['Bet'];
@@ -270,7 +278,8 @@ export function loadConfig(raw: RawConfig): GameConfig {
     hnsUnlockAt.push(coins);
   });
 
-  if (raw.hnsReel.reduce((a, s) => a + s.weight, 0) >= MAX_WEIGHT_TOTAL) fail('HoldnSpin Reel Weights: weight total must be below 2^31');
+  if (hnsReels.length !== hnsUnlockAt.length)
+    fail(`HoldnSpin Reel: found ${hnsReels.length} board strips, but the unlock table makes ${hnsUnlockAt.length} boards`);
 
   if (problems.length) throw new ConfigError(problems);
 
@@ -289,8 +298,8 @@ export function loadConfig(raw: RawConfig): GameConfig {
     lines,
     baseReels,
     fgReels,
-    hnsReel,
-    hnsReelWeights: new WeightedTable(hnsReel.map((_, i) => i), raw.hnsReel.map((s) => s.weight)),
+    hnsReels,
+    hnsReelWeights: raw.hnsReels.map((strip) => new WeightedTable(strip.map((_, i) => i), strip.map((x) => x.weight))),
     mbTables: mbParsed.map(({ name, items, weights }) => ({ name, prizes: new WeightedTable(items, weights) })),
     mbTableDraw: new WeightedTable(raw.mbTableDraw.map((d) => mbTableIndex[d.name]), raw.mbTableDraw.map((d) => d.weight)),
     hnsTriggerYes,

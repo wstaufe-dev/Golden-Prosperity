@@ -185,11 +185,12 @@ be in any order.
 The game in `web/` is an original East Asian theme, laid out in portrait
 (720 × 1280 design size): jackpot meters at the top, a collection bowl above
 the reels that coin sparks fly into, and the reels at the bottom. In Hold &
-Spin the four boards replace the reels, 2 × 2 at half size, with the respins
-and the running win in a band above them and the bowl below. Locked boards
-stay dark under a lock that counts the coins needed to open them. The bowl
-sends coins onto board 1 when it tops up a 1–5 coin trigger, and takes in the
-win at the end. It is made of
+Spin the four boards replace the meters' lower area and the reels, stacked in
+one column with board 1 at the bottom. Each board's name and lock counter sit
+in the left margin; the respins, the running win and the bowl in the right.
+Locked boards spin too, dimmed, and the coins that land on them stay there,
+dimmed, until the board unlocks. The bowl sends coins onto board 1 when it
+tops up a 1–5 coin trigger, and takes in the win at the end. It is made of
 placeholder art drawn in code: 福 禄 寿 喜 tiles, A–10 ranks, a WILD plate,
 a red-envelope BONUS scatter, and cash coins.
 

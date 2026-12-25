@@ -21,9 +21,9 @@ export interface ExactBase {
   pHnsAuto: number;
   pHnsDraw: number;
   pHns: number;
-  /** Chance one Hold & Spin position lands an MB on a respin. */
-  pMbUnweighted: number;
-  pMbWeighted: number;
+  /** Chance one Hold & Spin position lands an MB on a respin, per board. */
+  pMbUnweighted: number[];
+  pMbWeighted: number[];
 }
 
 function symbolFrequencies(strip: number[], nSymbols: number): number[] {
@@ -89,9 +89,9 @@ export function exactBase(cfg: GameConfig): ExactBase {
     else if (n > 0) pHnsDraw += (p * cfg.hnsTriggerYes[n]) / cfg.hnsTriggerTotal[n];
   });
 
-  const mbStops = cfg.hnsReel.map((s, i) => [s, i] as const).filter(([s]) => s === cfg.money);
-  const pMbUnweighted = mbStops.length / cfg.hnsReel.length;
-  const pMbWeighted = mbStops.reduce((a, [, i]) => a + cfg.hnsReelWeights.probability(i), 0);
+  const pMbUnweighted = cfg.hnsReels.map((strip) => strip.filter((s) => s === cfg.money).length / strip.length);
+  const pMbWeighted = cfg.hnsReels.map((strip, b) =>
+    strip.reduce((a, s, i) => a + (s === cfg.money ? cfg.hnsReelWeights[b].probability(i) : 0), 0));
 
   return {
     lineReturn, scatterReturn, scatterDist, pFreeGames, mbDist,

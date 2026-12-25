@@ -161,9 +161,13 @@ function freeGames(ctx: Ctx, awarded: number): void {
  * Plays Hold & Spin to completion on its boards. Returns its total award.
  *
  * The triggering coins lock on board 0; a 1–5 coin trigger is topped up by
- * the bowl to the auto-trigger count. Only unlocked boards spin; board b
- * unlocks (empty) once the boards below it hold `hnsUnlockAt[b]` coins, and
- * spins from the next respin on. Any new coin resets the respins.
+ * the bowl to the auto-trigger count. Every board spins on every respin, each
+ * on its own strip, but a locked board's coins only wait there: they pay, and
+ * reset the respins, only once the board unlocks. Board b unlocks once the
+ * boards below it hold `hnsUnlockAt[b]` coins (coins that landed on them
+ * while they were locked included), so one respin can unlock several boards.
+ * A coin on a board that is unlocked after the respin (one that unlocks on
+ * that respin included) resets the respins.
  */
 function holdAndSpin(ctx: Ctx, mode: Mode, trigger: HnsTrigger, landed: MbLanding[]): number {
   const { cfg, src } = ctx;
@@ -175,21 +179,32 @@ function holdAndSpin(ctx: Ctx, mode: Mode, trigger: HnsTrigger, landed: MbLandin
   let active = 1;
 
   const lock = (board: number, cell: number, prize: MbPrize = prizes.pick(src)): Lock => {
-    const amount = prize.kind === 'credits' ? prize.credits : awardJackpot(ctx, prize.jackpot);
+    // A jackpot coin on a locked board is paid only if the board unlocks.
+    let amount = 0;
+    if (prize.kind === 'credits') amount = prize.credits;
+    else if (board < active) amount = awardJackpot(ctx, prize.jackpot);
     locked[board][cell] = true;
     const l: Lock = { board, cell, prize, amount };
     boardLocks[board].push(l);
     return l;
   };
 
-  /** Unlocks every board whose threshold is now met, in order. */
+  /** Unlocks every board whose threshold is now met, in order, paying the jackpot coins already on it. */
   const unlockBoards = (): BoardUnlock[] => {
     const out: BoardUnlock[] = [];
     while (active < B) {
       let below = 0;
       for (let b = 0; b < active; b++) below += boardLocks[b].length;
       if (below < cfg.hnsUnlockAt[active]) break;
-      out.push({ board: active++, coins: below });
+      const board = active++;
+      const jackpots: Lock[] = [];
+      boardLocks[board] = boardLocks[board].map((l) => {
+        if (l.prize.kind !== 'jackpot') return l;
+        const paid: Lock = { ...l, amount: awardJackpot(ctx, l.prize.jackpot) };
+        jackpots.push(paid);
+        return paid;
+      });
+      out.push({ board, coins: below, jackpots });
     }
     return out;
   };
@@ -217,13 +232,13 @@ function holdAndSpin(ctx: Ctx, mode: Mode, trigger: HnsTrigger, landed: MbLandin
     active, respins, meters: ctx.state.meters.slice(),
   });
 
-  const strip = cfg.hnsReel;
   const activeFull = () => { for (let b = 0; b < active; b++) if (boardLocks[b].length < cells) return false; return true; };
   while (respins > 0 && !activeFull()) {
     const weightedCells: { board: number; cell: number }[] = [];
     const spun: { board: number; cell: number; stop: number; symbol: number }[] = [];
     const newLocks: Lock[] = [];
-    for (let board = 0; board < active; board++) {
+    for (let board = 0; board < B; board++) {
+      const strip = cfg.hnsReels[board];
       const open = openCells(board);
       // Choose which open positions on this board use the weighted strip: partial Fisher–Yates.
       const k = Math.min(cfg.hnsWeightedPositions, open.length);
@@ -235,14 +250,14 @@ function holdAndSpin(ctx: Ctx, mode: Mode, trigger: HnsTrigger, landed: MbLandin
       const weighted = new Set(order.slice(0, k));
       for (const cell of [...weighted].sort((a, b) => a - b)) weightedCells.push({ board, cell });
       for (const cell of open) {
-        const stop = weighted.has(cell) ? cfg.hnsReelWeights.pickIndex(src) : randInt(src, strip.length);
+        const stop = weighted.has(cell) ? cfg.hnsReelWeights[board].pickIndex(src) : randInt(src, strip.length);
         const symbol = strip[stop];
         spun.push({ board, cell, stop, symbol });
         if (symbol === cfg.money) newLocks.push(lock(board, cell));
       }
     }
     const unlocks = unlockBoards();
-    const reset = newLocks.length > 0;
+    const reset = newLocks.some((l) => l.board < active);
     respins = reset ? cfg.hnsRespins : respins - 1;
     ctx.events.push({
       type: 'hnsRespin', weightedCells, landed: spun,

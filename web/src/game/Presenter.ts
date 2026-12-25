@@ -127,6 +127,7 @@ export class Presenter {
           v.hns.setRespins(e.respins);
           v.hns.visible = true;
           v.grid.visible = false;
+          v.background.setLanterns(false);
           await v.pot.moveTo(BONUS_POT.x, BONUS_POT.y, BONUS_POT.scale, this.t ? 150 : 500);
           await v.hns.lock(e.locks, this.t ? 30 : 110);
           await this.jackpots(e.locks, e.meters);
@@ -136,7 +137,7 @@ export class Presenter {
             await this.jackpots(e.bowl, e.meters);
             v.message.set('');
           }
-          for (const u of e.unlocks) await this.unlock(u);
+          for (const u of e.unlocks) await this.unlock(u, locks, e.meters);
           respinsLeft = e.respins;
           break;
         }
@@ -151,7 +152,7 @@ export class Presenter {
             locks.push(...e.newLocks);
             await this.jackpots(e.newLocks, e.meters);
           }
-          for (const u of e.unlocks) await this.unlock(u);
+          for (const u of e.unlocks) await this.unlock(u, locks, e.meters);
           respinsLeft = e.respinsLeft;
           v.hns.setRespins(respinsLeft);
           break;
@@ -181,6 +182,7 @@ export class Presenter {
           addWin(e.total);
           v.hns.visible = false;
           v.grid.visible = true;
+          v.background.setLanterns(true);
           await v.pot.home(this.t ? 150 : 450);
           v.message.set('');
           break;
@@ -196,14 +198,21 @@ export class Presenter {
     }
   }
 
-  private async unlock(u: BoardUnlock) {
+  /** A board unlocks; jackpot coins that were waiting on it are paid now (the engine's amounts replace the unpaid ones). */
+  private async unlock(u: BoardUnlock, locks: Lock[], meters: number[]) {
     await this.v.hns.unlock(u, this.t);
     await this.v.banner.show(`BOARD ${u.board + 1} UNLOCKED`, '', this.t ? 300 : 800);
+    for (const j of u.jackpots) {
+      const i = locks.findIndex((l) => l.board === j.board && l.cell === j.cell);
+      if (i >= 0) locks[i] = j;
+    }
+    await this.jackpots(u.jackpots, meters);
   }
 
   private async jackpots(newLocks: Lock[], meters: number[]) {
     for (const l of newLocks) {
-      if (l.prize.kind !== 'jackpot') continue;
+      // A jackpot coin on a locked board is paid only if the board unlocks (see unlock).
+      if (l.prize.kind !== 'jackpot' || l.amount === 0) continue;
       const name = this.cfg.jackpots[l.prize.jackpot].name;
       void this.v.meters.flash(l.prize.jackpot);
       await this.v.banner.show(`${name.toUpperCase()} JACKPOT`, money(l.amount), this.t ? 400 : 1300);

@@ -11,8 +11,9 @@ describe('loadConfig on the exported workbook', () => {
     expect(cfg.lines).toHaveLength(25);
     expect(cfg.baseReels.map((r) => r.length)).toEqual([65, 71, 65, 85, 83]);
     expect(cfg.fgReels.map((r) => r.length)).toEqual([65, 71, 65, 85, 83]);
-    expect(cfg.hnsReel).toHaveLength(100);
-    expect(cfg.hnsReel.filter((s) => s === cfg.money)).toHaveLength(5); // 5% coin per unweighted position
+    expect(cfg.hnsReels.map((r) => r.length)).toEqual([100, 100, 100, 100]);
+    // Coin chance per unweighted position: 12% on board 1, then 3%, 4% and 2%.
+    expect(cfg.hnsReels.map((r) => r.filter((s) => s === cfg.money).length)).toEqual([12, 3, 4, 2]);
     expect(cfg.hnsBoards).toBe(4);
     expect(cfg.hnsUnlockAt).toEqual([0, 9, 18, 32]);
     expect(cfg.bet).toBe(80);
@@ -98,7 +99,9 @@ describe('loadConfig validation', () => {
     ['duplicate line', (r: any) => (r.lines[24] = [...r.lines[0]]), /line 25 duplicates/],
     ['row out of range', (r: any) => (r.lines[3][2] = 3), /line 4 must have 5 row indices/],
     ['line count mismatch', (r: any) => r.lines.pop(), /table has 24 lines/],
-    ['zero weight', (r: any) => (r.hnsReel[0].weight = 0), /HoldnSpin Reel stop 1: weight/],
+    ['zero weight', (r: any) => (r.hnsReels[1][0].weight = 0), /HoldnSpin Reel 2 stop 1: weight/],
+    ['strip with no coin', (r: any) => (r.hnsReels[3] = r.hnsReels[3].filter((x: any) => x.symbol !== 'MB')), /HoldnSpin Reel 4: contains no MB/],
+    ['strip missing for a board', (r: any) => r.hnsReels.pop(), /found 3 board strips, but the unlock table makes 4 boards/],
     ['missing pay row', (r: any) => r.pays.splice(0, 1), /no row for symbol M1/],
     ['unknown MB jackpot', (r: any) => (r.mbTables[1].rows[8].entry = 'Mega'), /MBPay Mid row 9: unknown jackpot Mega/],
     ['Grand in MB table', (r: any) => (r.mbTables[0].rows[10].entry = 'Grand'), /Grand is awarded by a full screen/],
@@ -116,7 +119,7 @@ describe('loadConfig validation', () => {
   });
 
   it('reports every problem at once', () => {
-    const problems = problemsFor((r) => { r.baseReels[0][0] = 'ZZ'; r.hnsReel[0].weight = -1; });
+    const problems = problemsFor((r) => { r.baseReels[0][0] = 'ZZ'; r.hnsReels[0][0].weight = -1; });
     expect(problems).toHaveLength(2);
   });
 });

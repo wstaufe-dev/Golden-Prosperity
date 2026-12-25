@@ -379,16 +379,17 @@ End Function
 Private Function BuildConfig(ByVal ws As Worksheet, ByVal problems As Collection) As String
     If ws Is Nothing Then Exit Function
     Dim tables As Object, settings As Object, mbTables As Object, reels As Collection, fgReels As Collection
+    Dim hnsReels As Collection
     Dim i As Long, reelStop As Long, col As Long, row As Variant, header As String, tableName As String
     Set tables = CreateObject("Scripting.Dictionary")
     Set mbTables = CreateObject("Scripting.Dictionary")
     Set settings = CreateObject("Scripting.Dictionary")
     Set reels = New Collection
     Set fgReels = New Collection
+    Set hnsReels = New Collection
     tables.Add "Symbols", ReadTable(ws, "Symbols", 1, problems)
     tables.Add "Pays", ReadTable(ws, "Pays", 4, problems)
     tables.Add "Lines", ReadTable(ws, "Lines", 6, problems)
-    tables.Add "HoldnSpin Reel", ReadTable(ws, "HoldnSpin Reel", 2, problems)
     tables.Add "MB Table Draw", ReadTable(ws, "MB Table Draw", 2, problems)
     tables.Add "HoldnSpin MB Trigger", ReadTable(ws, "HoldnSpin MB Trigger", 3, problems)
     tables.Add "HoldnSpin Board Unlock", ReadTable(ws, "HoldnSpin Board Unlock", 2, problems)
@@ -406,6 +407,11 @@ Private Function BuildConfig(ByVal ws As Worksheet, ByVal problems As Collection
     For i = 1 To 5
         fgReels.Add ReadRows(ws, HeaderCol(ws, "FG Reel" & i, problems), 1, problems)
     Next i
+    ' Hold & Spin strips, one per board: "HoldnSpin Reel 1", "HoldnSpin Reel 2", ... with no gaps.
+    Do While HeaderCol(ws, "HoldnSpin Reel " & (hnsReels.Count + 1), problems, False) <> 0
+        hnsReels.Add ReadTable(ws, "HoldnSpin Reel " & (hnsReels.Count + 1), 2, problems)
+    Loop
+    If hnsReels.Count = 0 Then problems.Add "HoldnSpin Reel 1: expected one header in row 1, found 0."
     ' Coin prize tables: every "MBPay <name>" header in row 1, left to right.
     For col = 1 To LastHeader(ws)
         If VarType(ws.Cells(1, col).Value2) = vbString Then
@@ -420,7 +426,7 @@ Private Function BuildConfig(ByVal ws As Worksheet, ByVal problems As Collection
             End If
         End If
     Next col
-    ValidateConfig tables, reels, fgReels, mbTables, settings, problems
+    ValidateConfig tables, reels, fgReels, hnsReels, mbTables, settings, problems
     If problems.Count > 0 Then Exit Function
 
     Dim parts As Collection, objects As Collection, key As Variant, rows As Collection
@@ -447,7 +453,11 @@ Private Function BuildConfig(ByVal ws As Worksheet, ByVal problems As Collection
         objects.Add ColumnJson(rows)
     Next rows
     parts.Add Field("fgReels", "[" & JoinParts(objects) & "]")
-    parts.Add Field("hnsReel", TableJson(tables("HoldnSpin Reel"), "symbol weight", "sn"))
+    Set objects = New Collection
+    For Each rows In hnsReels
+        objects.Add TableJson(rows, "symbol weight", "sn")
+    Next rows
+    parts.Add Field("hnsReels", "[" & JoinParts(objects) & "]")
     Set objects = New Collection
     For Each key In mbTables.Keys
         objects.Add "{" & Field("name", JsonString(CStr(key))) & "," & _
@@ -555,7 +565,7 @@ End Function
 
 
 Private Sub ValidateConfig(ByVal tables As Object, ByVal reels As Collection, ByVal fgReels As Collection, _
-                           ByVal mbTables As Object, ByVal settings As Object, ByVal problems As Collection)
+                           ByVal hnsReels As Collection, ByVal mbTables As Object, ByVal settings As Object, ByVal problems As Collection)
     Dim symbols As Object, paysSeen As Object, linesSeen As Object, jackpots As Object, drawn As Object, counts As Object
     Dim row As Variant, key As Variant, name As String, label As String, pattern As String
     Dim rows As Collection, i As Long, j As Long, total As Double, hasMoney As Boolean
@@ -617,21 +627,30 @@ Private Sub ValidateConfig(ByVal tables As Object, ByVal reels As Collection, By
     CheckStrips reels, "Base Reel", symbols, problems
     CheckStrips fgReels, "FG Reel", symbols, problems
 
-    ' Hold & Spin reel
-    Set rows = tables("HoldnSpin Reel")
-    If rows.Count = 0 Then problems.Add "HoldnSpin Reel: table is empty."
-    j = 0
-    total = 0
-    For Each row In rows
-        j = j + 1
-        name = CellText(row(0))
-        label = "HoldnSpin Reel stop " & j
-        If Not symbols.Exists(name) Then problems.Add label & ": unknown symbol " & name & "."
-        If name = "MB" Then hasMoney = True
-        total = total + CheckWeight(row(1), label, problems)
-    Next row
-    If rows.Count > 0 And Not hasMoney Then problems.Add "HoldnSpin Reel: contains no MB."
-    If total >= 2147483648# Then problems.Add "HoldnSpin Reel Weights: weight total must be below 2^31."
+    ' Hold & Spin strips, one per board
+    Dim board As Long
+    board = 0
+    For Each rows In hnsReels
+        board = board + 1
+        If rows.Count = 0 Then problems.Add "HoldnSpin Reel " & board & ": strip is empty."
+        j = 0
+        total = 0
+        hasMoney = False
+        For Each row In rows
+            j = j + 1
+            name = CellText(row(0))
+            label = "HoldnSpin Reel " & board & " stop " & j
+            If Not symbols.Exists(name) Then problems.Add label & ": unknown symbol " & name & "."
+            If name = "MB" Then hasMoney = True
+            total = total + CheckWeight(row(1), label, problems)
+        Next row
+        If rows.Count > 0 And Not hasMoney Then problems.Add "HoldnSpin Reel " & board & ": contains no MB."
+        If total >= 2147483648# Then problems.Add "HoldnSpin Reel " & board & ": weight total must be below 2^31."
+    Next rows
+    If hnsReels.Count > 0 And hnsReels.Count <> tables("HoldnSpin Board Unlock").Count + 1 Then
+        problems.Add "HoldnSpin Reel: found " & hnsReels.Count & " board strips, but the unlock table makes " & _
+                     (tables("HoldnSpin Board Unlock").Count + 1) & " boards."
+    End If
 
     ' Jackpots
     Dim increment As Double, bet As Variant, kind As String

@@ -88,6 +88,18 @@ function mbTableNames(): string[] {
   return names;
 }
 
+/** The "HoldnSpin Reel 1", "HoldnSpin Reel 2", … headers in row 1, numbered from 1 with no gaps. */
+function hnsReelNames(): string[] {
+  const names: string[] = [];
+  while (true) {
+    const h = `HoldnSpin Reel ${names.length + 1}`;
+    let found = false;
+    for (let c = 1; c <= ws.columnCount; c++) if (cell(1, c) === h) found = true;
+    if (!found) return names;
+    names.push(h);
+  }
+}
+
 const str = (v: Cell) => String(v);
 const num = (v: Cell) => (typeof v === 'number' ? v : Number.NaN);
 
@@ -101,7 +113,7 @@ const raw: RawConfig = {
   lines: table('Lines', 6).map((r) => r.slice(1).map(num)),
   baseReels: [1, 2, 3, 4, 5].map((i) => column(reelStopCol + i).map(str)),
   fgReels: [1, 2, 3, 4, 5].map((i) => column(headerCol(`FG Reel${i}`)).map(str)),
-  hnsReel: table('HoldnSpin Reel', 2).map(([s, w]) => ({ symbol: str(s), weight: num(w) })),
+  hnsReels: hnsReelNames().map((h) => table(h, 2).map(([s, w]) => ({ symbol: str(s), weight: num(w) }))),
   mbTables: mbTableNames().map((name) => ({
     name,
     rows: table(`MBPay ${name}`, 2).map(([e, w]) => ({ entry: typeof e === 'number' ? e : str(e), weight: num(w) })),
@@ -122,4 +134,4 @@ writeFileSync(outPath, json);
 writeFileSync(outPath.replace(/\.json$/, '') + '.js', configScript(json));
 console.log(`Wrote ${outPath} (and .js) from ${xlsxPath} (sha256 ${raw.source.sha256.slice(0, 12)}…)`);
 console.log(`  ${cfg.symbols.length} symbols, ${cfg.lines.length} lines, base reels ${cfg.baseReels.map((r) => r.length).join('/')}, ` +
-  `HnS reel ${cfg.hnsReel.length} stops, ${cfg.hnsBoards} boards (unlock at ${cfg.hnsUnlockAt.slice(1).join("/")}), MB tables ${cfg.mbTables.map((m) => `${m.name} (${m.prizes.items.length})`).join(', ')}, ${cfg.jackpots.length} jackpots`);
+  `HnS reels ${cfg.hnsReels.map((r) => `${r.filter((x) => x === cfg.money).length}/${r.length}`).join(', ')} coins, ${cfg.hnsBoards} boards (unlock at ${cfg.hnsUnlockAt.slice(1).join("/")}), MB tables ${cfg.mbTables.map((m) => `${m.name} (${m.prizes.items.length})`).join(', ')}, ${cfg.jackpots.length} jackpots`);

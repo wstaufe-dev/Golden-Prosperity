@@ -17,21 +17,27 @@ export interface Lock {
   board: number;
   cell: number;
   prize: MbPrize;
-  /** Credits: the coin's value, or the jackpot amount paid. */
+  /**
+   * Credits: the coin's value, or the jackpot amount paid. A jackpot coin that
+   * lands on a locked board is not paid (amount 0) unless the board unlocks;
+   * its BoardUnlock then carries it again with the amount paid.
+   */
   amount: number;
 }
 
-/** A board that unlocked. It starts empty and spins from the next respin on. */
+/** A board that unlocked, keeping the coins that landed on it while it was locked. */
 export interface BoardUnlock {
   board: number;
   /** Coins on the boards below when it unlocked. */
   coins: number;
+  /** Jackpot coins already on the board, paid as it unlocks (with their amounts). */
+  jackpots: Lock[];
 }
 
 /** One board's result when Hold & Spin ends. */
 export interface BoardResult {
   board: number;
-  /** Whether the board was unlocked (a locked board has no coins). */
+  /** Whether the board was unlocked; a locked board's coins pay nothing. */
   active: boolean;
   coins: number;
   /** Credits from the board's coins (0 if it never unlocked). */
@@ -77,7 +83,7 @@ export interface HnsStartEvent {
   mode: Mode;
   trigger: HnsTrigger;
   mbTable: number;
-  /** Number of boards (all shown; only board 0 starts unlocked). */
+  /** Number of boards (all spin; only board 0 starts unlocked). */
   boards: number;
   /** The triggering coins, locked on board 0. */
   locks: Lock[];
@@ -94,16 +100,16 @@ export interface HnsStartEvent {
 
 export interface HnsRespinEvent {
   type: 'hnsRespin';
-  /** Open positions that used the weighted strip this respin (chosen per unlocked board). */
+  /** Open positions that used the weighted strip this respin (chosen per board). */
   weightedCells: { board: number; cell: number }[];
-  /** Every open position's result this respin, on every unlocked board. */
+  /** Every open position's result this respin, on every board, locked or not. */
   landed: { board: number; cell: number; stop: number; symbol: number }[];
   newLocks: Lock[];
-  /** Boards unlocked by this respin. */
+  /** Boards unlocked by this respin (their coins count from now on, this respin's included). */
   unlocks: BoardUnlock[];
   /** Unlocked boards after this respin. */
   active: number;
-  /** True if a coin landed, which resets the respins. */
+  /** True if a coin landed on a board that is unlocked after this respin, which resets the respins. */
   reset: boolean;
   respinsLeft: number;
   meters: number[];
@@ -114,12 +120,12 @@ export interface HnsEndEvent {
   mode: Mode;
   mbTable: number;
   boards: BoardResult[];
-  /** Coins locked across all boards. */
+  /** Coins on unlocked boards. */
   lockedCount: number;
   creditTotal: number;
-  /** Mini/Minor/Major awards from locked coins. */
+  /** Mini/Minor/Major awards from coins on unlocked boards. */
   jackpotTotal: number;
-  /** Grand total for full boards (0 if none). */
+  /** Grand total for full unlocked boards (0 if none). */
   grand: number;
   total: number;
   meters: number[];
