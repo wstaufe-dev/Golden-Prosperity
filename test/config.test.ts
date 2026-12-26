@@ -58,24 +58,24 @@ describe('loadConfig on the exported workbook', () => {
     }
   });
 
-  it('averages Mid ≈ 5× and High ≈ 7.5× the Low credit value; Mid uses the Low values, High a wider range', () => {
+  it('averages Mid ≈ 3.8× and High ≈ 5.8× the Low credit value; Mid uses the Low values, High a wider range', () => {
     const avgCredits = (i: number) => {
       const t = cfg.mbTables[i].prizes;
       let sum = 0, w = 0;
       t.items.forEach((p, k) => { if (p.kind === 'credits') { sum += p.credits * t.weights[k]; w += t.weights[k]; } });
       return sum / w;
     };
-    expect(avgCredits(1) / avgCredits(0)).toBeCloseTo(5, 1);
-    expect(avgCredits(2) / avgCredits(0)).toBeCloseTo(7.5, 1);
+    expect(avgCredits(1) / avgCredits(0)).toBeCloseTo(3.84, 1);
+    expect(avgCredits(2) / avgCredits(0)).toBeCloseTo(5.76, 1);
     const values = (i: number) => cfg.mbTables[i].prizes.items.map((p) => JSON.stringify(p));
     expect(values(1)).toEqual(values(0));
     const credits = (i: number) => cfg.mbTables[i].prizes.items.filter((p) => p.kind === 'credits').length;
     expect(credits(2)).toBeGreaterThan(credits(0));
   });
 
-  it('draws Low/Mid/High 85/10/5', () => {
+  it('draws Low/Mid/High 89/10/1', () => {
     expect(cfg.mbTableDraw.items.map((i) => cfg.mbTables[i].name)).toEqual(['Low', 'Mid', 'High']);
-    expect(cfg.mbTableDraw.weights).toEqual([85, 10, 5]);
+    expect(cfg.mbTableDraw.weights).toEqual([89, 10, 1]);
   });
 });
 

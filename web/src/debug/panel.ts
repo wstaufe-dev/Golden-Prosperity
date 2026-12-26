@@ -52,7 +52,7 @@ export class DebugPanel {
 
     this.el.append(h('Coin table'));
     const sel = document.createElement('select');
-    sel.append(new Option('Drawn (85/10/5)', ''), ...cfg.mbTables.map((t, i) => new Option(`Always ${t.name}`, String(i))));
+    sel.append(new Option('Drawn (89/10/1)', ''), ...cfg.mbTables.map((t, i) => new Option(`Always ${t.name}`, String(i))));
     sel.addEventListener('change', () => hooks.setMbTable(sel.value === '' ? undefined : Number(sel.value)));
     this.el.append(sel);
 

@@ -165,7 +165,7 @@ describe('triggers', () => {
 describe('MB table draw', () => {
   const cfg = realConfig();
 
-  it('draws Low/Mid/High about 85/10/5 per round', () => {
+  it('draws Low/Mid/High about 89/10/1 per round', () => {
     const state = createState(cfg, BIG);
     const src = new MersenneTwister(11);
     const counts = [0, 0, 0];
@@ -176,7 +176,7 @@ describe('MB table draw', () => {
       counts[r.mbTable]++;
       for (const e of r.events) if ('mbTable' in e) expect(e.mbTable).toBe(r.mbTable);
     }
-    [0.85, 0.1, 0.05].forEach((p, i) => expect(Math.abs(counts[i] - N * p)).toBeLessThan(4 * Math.sqrt(N * p * (1 - p))));
+    [0.89, 0.1, 0.01].forEach((p, i) => expect(Math.abs(counts[i] - N * p)).toBeLessThan(4 * Math.sqrt(N * p * (1 - p))));
   });
 
   it('values every MB in the round from the drawn table, including in free games', () => {

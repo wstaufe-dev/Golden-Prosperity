@@ -25,7 +25,7 @@ presentation-free engine.
 
 - **Bet** 80 cr at 1¢ ($0.80), fixed 25 lines.
 - **Coins** (MB): every coin that lands gets its value at once from the coin
-  table drawn for the round (Low / Mid / High, weights 85 / 10 / 5). 6 or more
+  table drawn for the round (Low / Mid / High, weights 89 / 10 / 1). 6 or more
   coins start Hold & Spin; 1–5 get a trigger draw, and when it says yes the
   **bowl** adds coins to bring the trigger up to 6.
 - **Hold & Spin on four boards**, stacked with board 1 at the bottom: the
@@ -63,7 +63,7 @@ Math, 100,000,000 rounds (details in `docs/RULES.md` §7):
 
 | | Result |
 |---|---|
-| RTP | 89.83% ± 0.52% |
+| RTP | 90.02% ± 0.52% |
 | Base game (lines + scatter) | 35.7% |
 | Free games / Hold & Spin (base) | 1 in 121 / 1 in 120 |
 | Average Hold & Spin award | 41× bet |
@@ -87,7 +87,7 @@ Math, 100,000,000 rounds (details in `docs/RULES.md` §7):
      board 4.
    - Coins collect on locked boards from the first respin, so climbs are
      much more frequent than before. To hold 90%, coin values are about half
-     of Golden Fortune's (92% of Low-table coins are 40 cr), and the
+     of Golden Fortune's (86% of Low-table coins are 40 cr), and the
      Grand is now 4.8% of the return (1 in 272,000 rounds).
    - The unlock thresholds (9 / 18 / 32) and the four strips are in the
      workbook and can be changed there.

@@ -2,7 +2,7 @@
 window.GOLDEN_PROSPERITY_CONFIG = {
   "source": {
     "file": "GoldenProsperity.xlsm",
-    "sha256": "87fc7c78a71cc0f6487dee745fedf2baf26dea1322568e332a0f2e43d868c5b2"
+    "sha256": "ed020108475d6f4a2291eff34735977ff7ffc41ea53ff77502fdf14d00614dd4"
   },
   "symbols": [
     "M1",
@@ -2671,43 +2671,43 @@ window.GOLDEN_PROSPERITY_CONFIG = {
       "rows": [
         {
           "entry": 40,
-          "weight": 5070
+          "weight": 4769
         },
         {
           "entry": 80,
-          "weight": 220
+          "weight": 363
         },
         {
           "entry": 160,
-          "weight": 60
+          "weight": 99
         },
         {
           "entry": 240,
-          "weight": 22
+          "weight": 36
         },
         {
           "entry": 320,
-          "weight": 23
+          "weight": 38
         },
         {
           "entry": 400,
-          "weight": 73
+          "weight": 120
         },
         {
           "entry": 800,
-          "weight": 35
+          "weight": 58
         },
         {
           "entry": 1200,
-          "weight": 2
-        },
-        {
-          "entry": 1600,
           "weight": 3
         },
         {
+          "entry": 1600,
+          "weight": 5
+        },
+        {
           "entry": 4000,
-          "weight": 25
+          "weight": 42
         },
         {
           "entry": "Mini",
@@ -2853,7 +2853,7 @@ window.GOLDEN_PROSPERITY_CONFIG = {
   "mbTableDraw": [
     {
       "name": "Low",
-      "weight": 85
+      "weight": 89
     },
     {
       "name": "Mid",
@@ -2861,7 +2861,7 @@ window.GOLDEN_PROSPERITY_CONFIG = {
     },
     {
       "name": "High",
-      "weight": 5
+      "weight": 1
     }
   ],
   "hnsTrigger": [

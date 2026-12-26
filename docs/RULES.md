@@ -28,7 +28,7 @@ amounts are in credits (cr).
 ## 3. Base game spin
 
 0. **MB table draw:** at the start of each base game spin, one MB table is
-   drawn from `MB Table Draw`: Low 85, Mid 10, High 5. Every MB value in that
+   drawn from `MB Table Draw`: Low 89, Mid 10, High 1. Every MB value in that
    round comes from the drawn table, including MBs in any Hold & Spin
    triggered during its free games.
 1. A stop is chosen uniformly on each base reel, and the reel shows that stop
@@ -146,28 +146,29 @@ the Grand) rarer.
 
 Low and Mid share the credit values 40 – 4 000. High uses a wider ladder,
 160 – 8 000, weighted towards the smaller values, so High coins vary and the
-largest ones stay rare.
+largest ones stay rare. High is drawn for only 1 round in 100; the return
+that a larger High share would carry goes into Low's coin values instead.
 
 | Credits | Low | Mid | High |
 |---|---|---|---|
-| 40 | 5 070 | 4 490 | – |
-| 80 | 220 | 278 | – |
-| 160 | 60 | 79 | 3 678 |
-| 240 | 22 | 30 | 267 |
-| 320 | 23 | 34 | 259 |
-| 400 | 73 | 115 | 253 |
-| 800 | 35 | 73 | 220 |
-| 1 200 | 2 | 5 | 193 |
-| 1 600 | 3 | 9 | 167 |
+| 40 | 4 769 | 4 490 | – |
+| 80 | 363 | 278 | – |
+| 160 | 99 | 79 | 3 678 |
+| 240 | 36 | 30 | 267 |
+| 320 | 38 | 34 | 259 |
+| 400 | 120 | 115 | 253 |
+| 800 | 58 | 73 | 220 |
+| 1 200 | 3 | 5 | 193 |
+| 1 600 | 5 | 9 | 167 |
 | 2 000 | – | – | 146 |
 | 2 400 | – | – | 128 |
 | 3 200 | – | – | 97 |
-| 4 000 | 25 | 420 | 73 |
+| 4 000 | 42 | 420 | 73 |
 | 6 000 | – | – | 37 |
 | 8 000 | – | – | 15 |
 | Mini / Minor / Major | 26 / 8 / 1 | 26 / 8 / 1 | 26 / 8 / 1 |
-| **Average credit value** | **74 cr** | **368 cr (5.0×)** | **552 cr (7.5×)** |
-| **Draw weight** | **85** | **10** | **5** |
+| **Average credit value** | **96 cr** | **368 cr (3.8×)** | **552 cr (5.8×)** |
+| **Draw weight** | **89** | **10** | **1** |
 
 Every table's credit weights total 5 533, and each has Mini 26, Minor 8 and
 Major 1. The jackpot odds per MB are therefore the same in all three: the
@@ -199,7 +200,7 @@ Measured over 100 million simulated rounds (seed 20261225), at a bet of
 
 | | Target | Result |
 |---|---|---|
-| Total RTP | 90% | 89.83% ± 0.52% simulated |
+| Total RTP | 90% | 90.02% ± 0.52% simulated |
 | Base game (lines + scatter pays) | ≈ 35% | 35.7% (exact) |
 | Free games trigger | ≈ 1 in 120 | 1 in 121 (exact) |
 | Hold & Spin trigger (base game) | ≈ 1 in 120 | 1 in 120 (exact) |
@@ -214,7 +215,7 @@ Measured over 100 million simulated rounds (seed 20261225), at a bet of
 |---|---|
 | Base game lines + scatter | 35.7% |
 | Free games lines + scatter | 14.5% |
-| Hold & Spin credits (base / in FG) | 25.8% / 4.2% |
+| Hold & Spin credits (base / in FG) | 25.9% / 4.3% |
 | Mini / Minor / Major / Grand | 1.1% / 0.9% / 2.8% / 4.8% |
 
 ### Hold & Spin
@@ -226,10 +227,10 @@ Measured over 100 million simulated rounds (seed 20261225), at a bet of
 | 3 | 28.3% |
 | 4 | 10.2% |
 
-- Average Hold & Spin award: 41× bet (Low table 28×, Mid 100×, High 144×).
+- Average Hold & Spin award: 41× bet (Low table 33×, Mid 99×, High 145×).
 - A 1–5 coin trigger gets 2.7 coins from the bowl on average.
 - A full board (and so a Grand) ends 1 feature in 2 600.
 - Standard deviation per round is about 27× bet; the largest round won
-  16 914× bet.
+  16 765× bet.
 - The Grand is 4.8% of the return and hit 367 times in 100M rounds, so the
   total RTP carries a ±0.5% simulation margin.
